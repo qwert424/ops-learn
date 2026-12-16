@@ -1,0 +1,5 @@
+---
+keepalived_interface: "{{ ansible_facts['default_ipv4']['interface'] }}"
+keepalived_vrid: 51
+keepalived_vip: "{{ lab_vip }}"
+keepalived_auth_pass: "123456"

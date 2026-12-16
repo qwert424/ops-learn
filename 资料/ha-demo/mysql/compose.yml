@@ -1,0 +1,25 @@
+name: ha-demo-mysql
+services:
+  mysql-master:
+    image: mysql:8.0
+    container_name: mysql-master
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./master/my.cnf:/etc/mysql/conf.d/my.cnf:ro,Z
+      - master-data:/var/lib/mysql
+  mysql-slave:
+    image: mysql:8.0
+    container_name: mysql-slave
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+    ports:
+      - "3308:3306"
+    volumes:
+      - ./slave/my.cnf:/etc/mysql/conf.d/my.cnf:ro,Z
+      - slave-data:/var/lib/mysql
+volumes:
+  master-data:
+  slave-data:

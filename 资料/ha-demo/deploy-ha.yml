@@ -1,0 +1,118 @@
+---
+# 仅用于教学环境初始化；会重建 MySQL/Redis 数据卷及两个 Web 容器。
+- name: 检查三台服务器连接和权限
+  hosts: all
+  become: true
+  any_errors_fatal: true
+  gather_facts: false
+  tasks:
+    - name: 检查 Ansible 连接及 sudo 权限
+      ansible.builtin.ping:
+
+- name: 部署后端服务
+  hosts: docker
+  become: true
+  any_errors_fatal: true
+  gather_facts: false
+  tasks:
+    - name: 检查 Docker Compose
+      ansible.builtin.command: docker compose version
+      changed_when: false
+
+    - name: 配置实验域名解析（供 node3 上的 curl 和 ab 使用）
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        regexp: '^\s*[^#\s]+\s+www\.example\.com(?:\s|$)'
+        line: "{{ lab_vip }} www.example.com"
+        backup: true
+
+    - name: 创建实验目录
+      ansible.builtin.file:
+        path: "{{ demo_dir }}"
+        state: directory
+        owner: "{{ ansible_user }}"
+        mode: "0755"
+
+    - name: 分发后端实验资料
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/{{ item }}"
+        dest: "{{ demo_dir }}/{{ item }}"
+        owner: "{{ ansible_user }}"
+      loop:
+        - .env
+        - app/
+        - mysql/
+        - compose.yml
+        - setup-mysql.sh
+        - setup-repl.sh
+        - setup-redis.sh
+        - setup-app.sh
+        - watch.sh
+        - check.sh
+        - README.md
+
+    - name: 部署 MySQL 主从
+      ansible.builtin.command: bash setup-mysql.sh
+      args:
+        chdir: "{{ demo_dir }}"
+
+    - name: 部署 Redis 主从与哨兵
+      ansible.builtin.command: bash setup-redis.sh
+      args:
+        chdir: "{{ demo_dir }}"
+
+    - name: 部署 Web 应用
+      ansible.builtin.command: bash setup-app.sh
+      args:
+        chdir: "{{ demo_dir }}"
+
+    - name: 等待两个 Web 应用就绪
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ item }}/health"
+        status_code: 200
+        use_proxy: false
+      register: web_health
+      until: web_health.status | default(0) == 200
+      retries: 15
+      delay: 2
+      loop:
+        - 8081
+        - 8082
+
+# 复用入口层部署 Playbook 和两个 Role
+- import_playbook: site.yml
+
+- name: 验证部署结果
+  hosts: docker
+  become: true
+  gather_facts: false
+  tasks:
+    - name: 执行全链路巡检（等待 VIP 就绪）
+      ansible.builtin.command: bash check.sh
+      args:
+        chdir: "{{ demo_dir }}"
+      register: check_result
+      until: check_result.rc == 0
+      retries: 10
+      delay: 3
+      changed_when: false
+
+    - name: 打印巡检结果
+      ansible.builtin.debug:
+        var: check_result.stdout_lines
+
+    - name: 验证真实业务查询（避免提前缓存后续演练的订单 1 和 4）
+      ansible.builtin.command:
+        argv:
+          - curl
+          - --noproxy
+          - '*'
+          - -skf
+          - --max-time
+          - '6'
+          - --resolve
+          - "www.example.com:443:{{ lab_vip }}"
+          - https://www.example.com/orders/5
+      register: order_result
+      changed_when: false
+      failed_when: order_result.rc != 0 or (order_result.stdout | from_json).id != 5

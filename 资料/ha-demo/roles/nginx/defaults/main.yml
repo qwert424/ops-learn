@@ -1,0 +1,5 @@
+---
+nginx_server_name: www.example.com
+nginx_backends:
+  - "{{ node3_ip }}:8081"
+  - "{{ node3_ip }}:8082"

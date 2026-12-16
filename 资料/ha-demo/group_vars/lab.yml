@@ -1,0 +1,7 @@
+---
+# 由控制节点读取统一配置文件，不依赖前面章节的主机清单。
+ansible_host: "{{ lookup('ansible.builtin.ini', inventory_hostname | upper, type='properties', file=inventory_dir + '/.env') }}"
+ansible_user: "{{ lookup('ansible.builtin.ini', 'DEPLOY_USER', type='properties', file=inventory_dir + '/.env') }}"
+node3_ip: "{{ lookup('ansible.builtin.ini', 'NODE3', type='properties', file=inventory_dir + '/.env') }}"
+lab_vip: "{{ lookup('ansible.builtin.ini', 'VIP', type='properties', file=inventory_dir + '/.env') }}"
+demo_dir: "/home/{{ ansible_user }}/ha-demo"

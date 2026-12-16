@@ -1,0 +1,32 @@
+---
+- name: 部署高可用负载均衡服务
+  hosts: lb
+  become: true
+  any_errors_fatal: true
+
+  pre_tasks:
+    - name: 在控制节点生成实验用 HTTPS 证书（不存在或即将过期时）
+      ansible.builtin.shell: |
+        set -eu
+        umask 077
+        if [ -s demo.key ] && [ -s demo.crt ] && openssl x509 -checkend 86400 -noout -in demo.crt >/dev/null 2>&1; then
+          echo unchanged
+        else
+          openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+            -keyout demo.key -out demo.crt \
+            -subj '/CN=www.example.com' \
+            -addext 'subjectAltName=DNS:www.example.com'
+          chmod 600 demo.key
+          echo generated
+        fi
+      args:
+        chdir: "{{ playbook_dir }}/roles/nginx/files"
+      delegate_to: localhost
+      run_once: true
+      become: false
+      register: cert_result
+      changed_when: "'generated' in cert_result.stdout_lines"
+
+  roles:
+    - nginx
+    - keepalived

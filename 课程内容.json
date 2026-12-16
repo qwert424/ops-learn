@@ -1,0 +1,327 @@
+{
+  "title": "高可用与高并发架构",
+  "author": "Sunny",
+  "description": "",
+  "playerPath": "AI大全栈 / 云计算 / 高可用与高并发架构",
+  "resourceUrl": "https://gitee.com/dev-edu/nginx-ha",
+  "skills": [
+    "横向扩展",
+    "QPS 与响应时间",
+    "单点故障识别",
+    "服务冗余",
+    "Nginx 虚拟主机",
+    "location 匹配",
+    "URL 重写",
+    "反向代理",
+    "客户端 IP 透传",
+    "负载均衡",
+    "加权轮询",
+    "IP 哈希",
+    "最少连接调度",
+    "故障节点剔除",
+    "HTTPS 配置",
+    "代理缓存",
+    "请求限流",
+    "Gzip 压缩",
+    "Referer 防盗链",
+    "Keepalived 主备切换",
+    "VRRP 选举",
+    "VRRP 通告抓包",
+    "VRRP 单播配置",
+    "VIP 漂移",
+    "服务健康检查",
+    "脑裂排查",
+    "MySQL 主从复制",
+    "binlog 位点",
+    "中继日志回放",
+    "从库只读配置",
+    "GTID 复制",
+    "复制线程排错",
+    "主库故障切换",
+    "数据库备份恢复",
+    "定时逻辑备份",
+    "索引优化",
+    "EXPLAIN 执行计划",
+    "慢查询分析",
+    "Redis 主从复制",
+    "RDB 快照",
+    "AOF 日志",
+    "哨兵故障转移",
+    "哨兵下线判定",
+    "哨兵领导者选举",
+    "哈希槽分片",
+    "缓存穿透防护",
+    "缓存击穿防护",
+    "缓存雪崩防护",
+    "内存淘汰策略",
+    "SLOWLOG 慢命令分析",
+    "SCAN 游标遍历",
+    "Ansible 主机清单",
+    "SSH 免密登录",
+    "主机分组与变量",
+    "Ad-hoc 批量执行",
+    "Playbook 编排",
+    "任务循环与条件判断",
+    "Jinja2 模板",
+    "Handler 触发机制",
+    "Role 复用",
+    "幂等部署",
+    "全链路验证",
+    "分层故障演练",
+    "并发压测",
+    "压测结果判读",
+    "服务巡检"
+  ],
+  "type": "录播",
+  "status": "已上架",
+  "catalog": [
+  {
+    "title": "课程导言",
+    "showIndex": true
+  },
+  {
+    "title": "高可用和高并发 - 介绍介绍",
+    "showIndex": true
+  },
+  {
+    "title": "高并发和高可用 - 架构演进",
+    "showIndex": true
+  },
+  {
+    "title": "高可用和高并发 - 环境准备（一）",
+    "showIndex": true
+  },
+  {
+    "title": "高可用和高并发 - 环境准备（二）",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - 介绍",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - 安装",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - 常用目录文件和命令",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - 配置文件结构",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - 虚拟主机",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - Location 和 Rewrite",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - 反向代理",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - 负载均衡",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - Https 配置",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - 资源压缩 和 代理缓存",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - 性能优化 和 防盗链",
+    "showIndex": true
+  },
+  {
+    "title": "Nginx - 日志 和 常见错误",
+    "showIndex": true
+  },
+  {
+    "title": "Keepalived - 介绍",
+    "showIndex": true
+  },
+  {
+    "title": "Keepalived - 安装备用Nginx",
+    "showIndex": true
+  },
+  {
+    "title": "Keepalived - 安装配置Keepalived",
+    "showIndex": true
+  },
+  {
+    "title": "Keepalived - 验证VIP 和 故障切换",
+    "showIndex": true
+  },
+  {
+    "title": "Keepalived - Nginx健康检查",
+    "showIndex": true
+  },
+  {
+    "title": "Keepalived - 脑裂",
+    "showIndex": true
+  },
+  {
+    "title": "MySQL高可用 - 主从复制原理",
+    "showIndex": true
+  },
+  {
+    "title": "MySQL高可用 - 搭建实验环境",
+    "showIndex": true
+  },
+  {
+    "title": "MySQL高可用 - 主从复制实验",
+    "showIndex": true
+  },
+  {
+    "title": "MySQL高可用 - GTID",
+    "showIndex": true
+  },
+  {
+    "title": "MySQL高可用 - 主从切换和常见故障",
+    "showIndex": true
+  },
+  {
+    "title": "MySQL高可用 - 常见故障",
+    "showIndex": true
+  },
+  {
+    "title": "MySQL高可用 - 主从切换",
+    "showIndex": true
+  },
+  {
+    "title": "MySQL高可用 - 备份和恢复",
+    "showIndex": true
+  },
+  {
+    "title": "MySQL高可用 - 性能优化（索引）",
+    "showIndex": true
+  },
+  {
+    "title": "MySQL高可用 - 性能优化（慢查询）",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - Redis介绍",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - Redis体验",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - 持久化",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - 主从复制原理",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - 搭建主从环境",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - 主从关系实验",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - 哨兵工作机制",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - 搭建和验证哨兵",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - 哨兵自动转移故障",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - 为什么需要集群",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - 演示集群",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - 三个经典问题",
+    "showIndex": true
+  },
+  {
+    "title": "Redis高可用 - 常用运维命令",
+    "showIndex": true
+  },
+  {
+    "title": "Ansible自动化 - 环境准备",
+    "showIndex": true
+  },
+  {
+    "title": "Ansiblle自动化 - 主机清单",
+    "showIndex": true
+  },
+  {
+    "title": "Ansible自动化 - Ad-hoc命令",
+    "showIndex": true
+  },
+  {
+    "title": "Ansible自动化 - 第一个Playbook",
+    "showIndex": true
+  },
+  {
+    "title": "Ansible自动化 - 变量、循环、条件与模板",
+    "showIndex": true
+  },
+  {
+    "title": "Ansible自动化 - Role介绍",
+    "showIndex": true
+  },
+  {
+    "title": "Ansible实战 - 环境准备",
+    "showIndex": true
+  },
+  {
+    "title": "Ansible实战 - 编写Role和Playbook",
+    "showIndex": true
+  },
+  {
+    "title": "Ansible实战 - 部署",
+    "showIndex": true
+  },
+  {
+    "title": "Ansible实战 - 验证",
+    "showIndex": true
+  },
+  {
+    "title": "综合实战 - 整体介绍",
+    "showIndex": true
+  },
+  {
+    "title": "综合实战 - 资料解释",
+    "showIndex": true
+  },
+  {
+    "title": "综合实战 - 环境准备",
+    "showIndex": true
+  },
+  {
+    "title": "综合实战 - 全链路访问验证",
+    "showIndex": true
+  },
+  {
+    "title": "综合实战 - 故障演练",
+    "showIndex": true
+  },
+  {
+    "title": "综合实战 - 压测和巡检",
+    "showIndex": true
+  }
+]
+}
